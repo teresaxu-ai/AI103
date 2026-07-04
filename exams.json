@@ -1,0 +1,730 @@
+{
+  "metadata": {
+    "title": "Microsoft AI-103: Developing AI Apps and Agents on Azure",
+    "totalQuestions": 67,
+    "version": "3.0"
+  },
+  "exams": {
+    "1": [
+      {
+        "question": "[Case Study: Contoso, Ltd] Agent1 answers general questions about Contoso products. You need to configure Agent1 to answer customer questions about only the Contoso products. The solution must meet the business requirements. What should you do?",
+        "answers": [
+          {"text": "Apply top-p sampling.", "isCorrect": false},
+          {"text": "Modify the system message instructions.", "isCorrect": true},
+          {"text": "Add few-shot examples.", "isCorrect": false},
+          {"text": "Increase the value of the temperature parameter.", "isCorrect": false}
+        ],
+        "reference": "The system message should instruct Agent1 to answer only Contoso-product questions, use Contoso product documentation when available, and decline questions about non-Contoso products. Top-p sampling and temperature are decoding controls; they influence randomness, not domain scope. Few-shot examples are weaker than explicit system-level instructions for defining mandatory operating boundaries."
+      },
+      {
+        "question": "[Case Study: Contoso, Ltd] You need to configure an indexing pipeline for Agent1 to retrieve the relevant product information in storage1. The solution must meet the technical requirements (semantic and vector search over product PDFs). Which two built-in skills should you use? (Select two correct answers.)",
+        "answers": [
+          {"text": "Language Detection", "isCorrect": false},
+          {"text": "Entity Recognition", "isCorrect": false},
+          {"text": "Merge", "isCorrect": false},
+          {"text": "Azure OpenAI Embedding", "isCorrect": true},
+          {"text": "Text Split", "isCorrect": true},
+          {"text": "Key phrase extraction", "isCorrect": false}
+        ],
+        "reference": "The Text Split skill breaks long PDF content into retrievable chunks. The Azure OpenAI Embedding skill vectorizes those chunks for semantic similarity retrieval. Language Detection, Entity Recognition, and key phrase extraction can enrich text but do not create vector embeddings. Merge does not satisfy the core vector-search requirement."
+      },
+      {
+        "question": "[Case Study: Contoso, Ltd] Contoso's finance department must manually review vendor invoices to verify invoice details against vendor contract terms. The invoices contain tables, logos, and varied layouts. You need to recommend an invoice review solution that evaluates both the visual layout and textual content. What should you include in the recommendation?",
+        "answers": [
+          {"text": "Azure Content Understanding in Foundry Tools", "isCorrect": true},
+          {"text": "Chat completions", "isCorrect": false},
+          {"text": "Azure Document Intelligence in Foundry Tools", "isCorrect": false},
+          {"text": "Image Analysis", "isCorrect": false}
+        ],
+        "reference": "Azure Content Understanding is designed for multimodal document-processing workloads. It processes unstructured and multimodal content including documents and images, and transforms it into structured output for AI applications. Chat completions alone would not reliably extract structured invoice fields. Azure Document Intelligence can extract OCR and tables but Content Understanding is the better end-to-end Foundry capability. Image Analysis focuses on image-level features and is insufficient for invoice field and table review."
+      },
+      {
+        "question": "[Case Study: Contoso, Ltd] You need to ensure that Agent1Dev Team can access Agent1. The solution must meet the security and compliance requirements (no API keys; Microsoft Entra authentication; assigned via SC_Agent1_Dev security group). Which Python authentication credential should be used?",
+        "answers": [
+          {"text": "AzureKeyCredential()", "isCorrect": false},
+          {"text": "DefaultAzureCredential()", "isCorrect": true},
+          {"text": "ClientSecretCredential()", "isCorrect": false},
+          {"text": "None (no credential needed)", "isCorrect": false}
+        ],
+        "reference": "DefaultAzureCredential() is correct because API keys must not be used and Contoso developers must authenticate via Microsoft Entra ID. AzureKeyCredential() violates the no-API-key requirement. None would not provide a valid credential. The SC_Agent1_Dev group must also be granted the appropriate Foundry role (e.g., Foundry User) for Project1."
+      },
+      {
+        "question": "[Case Study: Contoso, Ltd] Agent1 must never reveal customer information, even if a document containing customer data is added erroneously to the product sheet repository in storage1. You need to configure Agent1 to meet this security and compliance requirement. What should you use?",
+        "answers": [
+          {"text": "Prompt shields", "isCorrect": false},
+          {"text": "Personally Identifiable Information (PII) Detection", "isCorrect": true},
+          {"text": "Self-harm content filtering", "isCorrect": false},
+          {"text": "Violence content filtering", "isCorrect": false}
+        ],
+        "reference": "Azure Language PII Detection identifies, classifies, and redacts sensitive information across text, conversations, and native documents. It implements privacy controls and reduces sensitive data exposure. Prompt Shields protect against malicious instructions hidden in documents. Self-harm and violence filters address harmful-content categories, not privacy leakage."
+      },
+      {
+        "question": "[Case Study: Contoso, Ltd] You need to recommend a solution so that Agent1 can retrieve and use the detailed product information stored in storage1 (Azure Blob Storage, PDF format). The solution must enable semantic and vector search. What should you include in the recommendation?",
+        "answers": [
+          {"text": "Azure AI Search", "isCorrect": true},
+          {"text": "Azure Translator in Foundry Tools", "isCorrect": false},
+          {"text": "Azure Document Intelligence in Foundry Tools", "isCorrect": false},
+          {"text": "Grounding with Bing Search", "isCorrect": false}
+        ],
+        "reference": "Azure AI Search ingests content from Azure Blob Storage, creates searchable indexes, and supports keyword, semantic, hybrid, and vector retrieval for RAG solutions. Integrated vectorization can chunk content and generate embeddings during indexing. Azure Translator is unrelated to retrieval. Document Intelligence can extract structure but is not the retrieval index. Grounding with Bing Search retrieves public web content, not private PDFs."
+      },
+      {
+        "question": "[Case Study: Contoso, Ltd] Project1 is deployed in an EU Azure region. The model must process data within the EU, support scalable high-throughput generative AI workloads that dynamically handle variable traffic, without reserved throughput capacity. What deployment type should you configure for Agent1?",
+        "answers": [
+          {"text": "Global Standard", "isCorrect": false},
+          {"text": "Standard", "isCorrect": true},
+          {"text": "Global Provisioned", "isCorrect": false},
+          {"text": "Provisioned", "isCorrect": false}
+        ],
+        "reference": "Standard is a pay-per-token deployment type that processes data in a single Azure region, meeting the EU data residency requirement. Global Standard can process requests across regions. Global Provisioned uses reserved provisioned throughput (cross-region). Standard is the correct choice: single-region, pay-per-token, dynamically scalable without reserved capacity."
+      },
+      {
+        "question": "[Case Study: Contoso, Ltd] You need to configure the version update policy for Agent1's model deployment. The requirement is that the model version must remain consistent to ensure stable responses, but should automatically move to a supported replacement when the current version is retired. What version update policy should you select?",
+        "answers": [
+          {"text": "Once the current version expires", "isCorrect": true},
+          {"text": "Upgrade when a new default is available", "isCorrect": false},
+          {"text": "Opt out of automatic updates", "isCorrect": false},
+          {"text": "Always use the latest model version", "isCorrect": false}
+        ],
+        "reference": "\"Once the current version expires\" keeps Agent1 on the selected model version during its supported lifecycle (supporting stable and consistent responses) but automatically moves to a supported replacement when the current version is retired (preserving continuity). \"Upgrade when a new default is available\" changes the deployment sooner. Opting out can cause the deployment to stop working after retirement."
+      }
+    ],
+    "2": [
+      {
+        "question": "You have a Microsoft Foundry project named Project1 that contains an agent (PaymentAgent). PaymentAgent includes a function tool that issues customer refunds. You need to ensure that a YAML workflow pauses for human approval and continues with the refund step only after approval is granted. Which step type should the approval node use?",
+        "answers": [
+          {"text": "ask_question", "isCorrect": true},
+          {"text": "data_transformation", "isCorrect": false},
+          {"text": "agent_run", "isCorrect": false},
+          {"text": "send_message", "isCorrect": false}
+        ],
+        "reference": "The approval step must use type: ask_question because the workflow must pause and wait for a human response before execution proceeds. Microsoft Foundry workflows support human-in-the-loop patterns where the workflow asks the user a question and awaits input before continuing. data_transformation sets or parses values rather than pausing for user input."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that contains an agent that generates summaries from retrieved policy documents. Users report that some responses omit required regulatory clauses even when they are present in the retrieved content. You need to improve response completeness. Solution: You increase the value of the temperature parameter. Does this meet the goal?",
+        "answers": [
+          {"text": "Yes", "isCorrect": false},
+          {"text": "No", "isCorrect": true}
+        ],
+        "reference": "Increasing temperature changes sampling behavior (higher = more random, lower = more focused). It does not ensure that required regulatory clauses from retrieved documents are included. The issue is a recall/completeness failure: clauses are in retrieved content but the generated summary omits them. A suitable fix would add a reflection or verification pass comparing the draft against retrieved clauses."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that contains an agent generating summaries from retrieved policy documents. Users report some responses omit required regulatory clauses. You need to improve response completeness. Solution: You increase the value of the max_tokens parameter. Does this meet the goal?",
+        "answers": [
+          {"text": "Yes", "isCorrect": false},
+          {"text": "No", "isCorrect": true}
+        ],
+        "reference": "Increasing max_tokens only raises the maximum number of tokens the model may generate. The problem is not output truncation — the clauses are present in retrieved content but the agent omits them during summarization. max_tokens can increase cost and latency but does not force the model to identify or include every mandatory clause. The correct approach is a reflection or completeness verification pass."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that generates product marketing images from text prompts. The legal team identifies a competitor's logo on a sign in the background of an already-generated image. You need to remove only the logo while preserving the rest of the image. What should you do?",
+        "answers": [
+          {"text": "Increase the prompt guidance strength.", "isCorrect": false},
+          {"text": "Modify the original prompt to exclude brand names.", "isCorrect": false},
+          {"text": "Apply a mask-based inpainting edit to the part of the image that contains the logo.", "isCorrect": true},
+          {"text": "Rerun the prompt by using a different random seed.", "isCorrect": false}
+        ],
+        "reference": "The requirement is a localized edit on an existing image: remove only the competitor logo while preserving the rest. In a mask-based inpainting workflow, the mask identifies the exact region to change, allowing the model to replace only the logo area while retaining surrounding background, composition, lighting, and product content. Modifying the original prompt or changing the seed creates a different image unpredictably."
+      },
+      {
+        "question": "You have a Microsoft Foundry project. You plan to build a customer support solution that contains an agent. The solution must provide accurate context-aware responses grounded in Azure AI Search, require deep multi-step reasoning across long contexts, and generate detailed natural language responses. Which type of model should you use to power the agent?",
+        "answers": [
+          {"text": "A multimodal model", "isCorrect": false},
+          {"text": "A key phrase extraction model", "isCorrect": false},
+          {"text": "A small language model (SLM)", "isCorrect": false},
+          {"text": "A large language model (LLM)", "isCorrect": true}
+        ],
+        "reference": "RAG defines a pattern combining search with large language models so responses are grounded in organizational data. An LLM supports deep multi-step reasoning and long-context synthesis. A multimodal model is unnecessary for text-only requirements. A key phrase extraction model performs narrow text analytics and cannot generate detailed answers. An SLM may not handle the deep reasoning and long-context synthesis required."
+      },
+      {
+        "question": "You have a Microsoft Foundry project named Project1 that contains an application processing PDF vendor invoices. You need to configure Azure Document Intelligence in Foundry Tools to generate Markdown output preserving sections and table structure. The solution must minimize development effort. What should you do?",
+        "answers": [
+          {"text": "Increase the confidence threshold.", "isCorrect": false},
+          {"text": "Configure output=figures when you analyze the PDF.", "isCorrect": false},
+          {"text": "Configure content=markdown when you analyze the document.", "isCorrect": false},
+          {"text": "Set the output_content_format=ContentFormat.MARKDOWN value.", "isCorrect": true}
+        ],
+        "reference": "Azure Document Intelligence Layout API returns extracted document content in Markdown format when output_content_format=ContentFormat.MARKDOWN is set, preserving headings, paragraphs, sections, and tables. This minimizes development effort since the service produces structure-preserving Markdown directly. Option C uses an incorrect parameter name; the SDK setting is output_content_format, not content."
+      },
+      {
+        "question": "You are deploying a support agent that enables users to upload photos. You need to automatically classify uploaded images for harmful content. The solution must block content based on severity levels. What should you do?",
+        "answers": [
+          {"text": "Implement image moderation.", "isCorrect": true},
+          {"text": "Enable prompt shields.", "isCorrect": false},
+          {"text": "Apply keyword scanning to OCR output by using Azure Vision in Foundry Tools.", "isCorrect": false},
+          {"text": "Use blocklists.", "isCorrect": false}
+        ],
+        "reference": "Azure AI Content Safety image moderation classifies uploaded images for harmful content (hate, sexual content, violence, self-harm) with multi-severity levels, directly matching the requirement to block content based on configured severity thresholds. Prompt Shields detect prompt injection, not image harm categories. Keyword scanning of OCR output misses visual harm in the image itself. Blocklists do not provide built-in severity-based image harm classification."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that contains an agent. The agent ingests scanned PDF vendor invoices containing tables and embedded QR codes. The agent must preserve the PDF layout in the extracted output. You need to extract content and layout elements and detect QR codes without requiring a language model deployment. Which built-in analyzer should you use?",
+        "answers": [
+          {"text": "prebuilt-layout", "isCorrect": true},
+          {"text": "prebuilt-documentFieldSchema", "isCorrect": false},
+          {"text": "prebuilt-read", "isCorrect": false},
+          {"text": "prebuilt-documentSearch", "isCorrect": false}
+        ],
+        "reference": "prebuilt-layout extracts content and layout elements (words, figures, paragraphs, tables), identifies document structure including sections and formatting, and does NOT require a language model. QR codes are handled via the enableBarcode configuration which supports QR Code detection. prebuilt-read provides basic OCR without full layout analysis. prebuilt-documentSearch is optimized for RAG ingestion. prebuilt-documentFieldSchema proposes extraction schemas rather than extracting full document layout."
+      },
+      {
+        "question": "You have a customer support agent built by using the Microsoft Foundry Agent Service. Customers sometimes return days later to continue the same support case. The agent must provide multi-turn continuity within the session and cross-session continuity, with access to the full interaction history including user messages, agent messages, tool calls, and tool outputs. What should you do?",
+        "answers": [
+          {"text": "Persist only the final model response in the client application and prepend it to future prompts.", "isCorrect": false},
+          {"text": "Enable memory summarization on the agent definition to persist the context automatically.", "isCorrect": false},
+          {"text": "Create and reuse a conversation by storing the conversation's ID and supplying the ID on subsequent requests.", "isCorrect": true}
+        ],
+        "reference": "Conversations in Microsoft Foundry Agent Service are durable objects with unique identifiers that can be reused across sessions. They store messages, tool calls, tool outputs, and other data, enabling multi-turn and cross-session continuity. Persisting only the final model response loses the full interaction chain. Memory summarization may omit details; the requirement is for the complete history, not a compressed representation."
+      },
+      {
+        "question": "You have a multimodal AI generative model that accepts image uploads and uses extracted image text to generate responses. You discover that users can upload unsafe images and embed hidden instructions into images to manipulate the model. You need to implement controls to mitigate the risk. Solution: You configure a prompt shield for documents. Does this meet the goal?",
+        "answers": [
+          {"text": "Yes", "isCorrect": false},
+          {"text": "No", "isCorrect": true}
+        ],
+        "reference": "Document prompt shielding alone is incomplete. While Prompt Shields for documents address indirect prompt injection (hidden instructions extracted from images), they do NOT classify or block harmful visual content in the uploaded image itself. Azure AI Content Safety image moderation is needed for unsafe image uploads. A complete mitigation combines image moderation for unsafe images WITH Prompt Shields for document attacks, and optionally Spotlighting."
+      },
+      {
+        "question": "During load testing of a customer support agent built using Microsoft Foundry Agent Service, calls intermittently fail with HTTP 429 rate limit exceeded errors. You need to handle throttling to reduce call failures and improve reliability under load. The solution must remain within service and model limits. What should you do?",
+        "answers": [
+          {"text": "Implement a retry policy that uses exponential backoff and jitter.", "isCorrect": true},
+          {"text": "Create a new thread and retry the calls immediately.", "isCorrect": false},
+          {"text": "Reduce the number of registered tools.", "isCorrect": false},
+          {"text": "Split uploaded content into smaller files.", "isCorrect": false}
+        ],
+        "reference": "HTTP 429 indicates the request or token rate exceeded service limits. Microsoft Foundry Agent Service recommends implementing exponential backoff with jitter in retry logic for 429 errors. This improves reliability while remaining within service limits because retries are delayed progressively instead of adding more pressure to a throttled deployment. Retrying immediately worsens throttling. Reducing tools or splitting files does not directly address model RPM/TPM limits."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that contains a high-traffic agent. After a recent update, operational costs increase significantly while traffic volume remains unchanged. You suspect changes to request or response characteristics are causing the increase. You need to identify whether additional costs are driven by model input size, output size, or expanded tool usage. Which observability capability should you use?",
+        "answers": [
+          {"text": "Evaluation metrics", "isCorrect": false},
+          {"text": "Token usage", "isCorrect": true},
+          {"text": "Latency", "isCorrect": false},
+          {"text": "Run success rate", "isCorrect": false}
+        ],
+        "reference": "Token usage is the primary signal for diagnosing model-cost changes when request volume is unchanged. It lets you distinguish whether costs increased because prompts became larger, retrieved/tool-provided context expanded, responses became longer, or agent execution added more model calls. Evaluation metrics assess response quality, not cost drivers. Latency identifies performance delays. Run success rate measures reliability."
+      },
+      {
+        "question": "A LangChain service uses AzureAIOpenTelemetryTracer with enable_content_recording=False and sends telemetry to the same Application Insights resource as a Foundry Agent Service. Company policy requires: telemetry from LangChain and OpenTelemetry must be distinguishable; secrets must NOT be stored in spans. True or False: When using enable_content_recording=False, prompts and tool data will be captured in the telemetry.",
+        "answers": [
+          {"text": "True", "isCorrect": false},
+          {"text": "False", "isCorrect": true}
+        ],
+        "reference": "enable_content_recording=False is specifically used to REDACT message content and tool call arguments from traces. Microsoft advises disabling content recording in production and not storing secrets, credentials, or tokens in prompts or tool arguments. So prompts and tool data will NOT be captured when this setting is False."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that contains an agent generating summaries from retrieved policy documents. Users report some responses omit required regulatory clauses. You need to improve response completeness. The solution must be implemented in the logic of the application code before responses are returned. What should you do?",
+        "answers": [
+          {"text": "Decrease the value of the temperature parameter.", "isCorrect": false},
+          {"text": "Add a reflection pass before the responses are returned.", "isCorrect": true},
+          {"text": "Switch to Retrieval Augmented Generation (RAG).", "isCorrect": false},
+          {"text": "Enable response streaming.", "isCorrect": false}
+        ],
+        "reference": "A reflection pass is an application-orchestration step where the generated summary is reviewed before final delivery — typically by asking the model to check whether all retrieved policy evidence is covered and to revise when important details are missing. This directly addresses response completeness in application logic. The scenario already uses retrieved policy documents (RAG). Decreasing temperature mainly reduces randomness, not missing content. Streaming improves delivery experience, not answer completeness."
+      },
+      {
+        "question": "You have a Python application (App1) integrated with a Microsoft Foundry project (Project1). App1 must authenticate using a Microsoft Entra managed identity and send prompts to a deployed model using the Azure OpenAI Responses API. Which authentication credential class should you use?",
+        "answers": [
+          {"text": "AzureKeyCredential", "isCorrect": false},
+          {"text": "ClientSecretCredential", "isCorrect": false},
+          {"text": "DefaultAzureCredential", "isCorrect": true},
+          {"text": "ManagedIdentityCredential (explicit)", "isCorrect": false}
+        ],
+        "reference": "DefaultAzureCredential is the correct class because it supports managed identity in hosted Azure environments without API keys or embedded secrets. The Microsoft Foundry quickstart shows AIProjectClient(endpoint=PROJECT_ENDPOINT, credential=DefaultAzureCredential()). AzureKeyCredential violates the Microsoft Entra managed identity requirement. ClientSecretCredential uses an application secret rather than managed identity."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing an agent that generates summaries from retrieved policy documents. Users report responses omit required regulatory clauses. You need to improve response completeness. Solution: You run an evaluation flow that scores responses for completeness and blocks responses that fall below a defined threshold. Does this meet the goal?",
+        "answers": [
+          {"text": "Yes", "isCorrect": false},
+          {"text": "No", "isCorrect": true}
+        ],
+        "reference": "Blocking incomplete responses prevents them from being returned but does NOT improve the response itself. Response Completeness is a system evaluation metric measuring whether a response covers all critical information. Blocking is an assessment mechanism, not a completeness-enhancement mechanism. The appropriate improvement is a reflection or verification pass that checks the draft against retrieved policy clauses and regenerates or amends the answer before returning it."
+      },
+      {
+        "question": "You have a multimodal AI generative model that accepts image uploads and uses extracted image text to generate responses. Users can upload unsafe images and embed hidden instructions into images. You need to implement controls to mitigate the risk. Solution: You configure image moderation to block unsafe content before processing the images. Does this meet the goal?",
+        "answers": [
+          {"text": "Yes", "isCorrect": false},
+          {"text": "No", "isCorrect": true}
+        ],
+        "reference": "Image moderation is appropriate for blocking unsafe image content but it does NOT address hidden instructions embedded in images. After OCR extracts text from uploaded images, that text becomes untrusted content supplied to a generative model — this is a document attack. Prompt Shields are needed to detect these indirect prompt injection attacks. Therefore, image moderation alone is incomplete. A complete mitigation combines image moderation WITH Prompt Shields for document attacks."
+      },
+      {
+        "question": "You have an app (App1) that uses a Microsoft Foundry multimodal model deployment. App1 runs OCR on uploaded images and appends the OCR output to the prompt as additional context. Some uploaded images contain embedded text with potentially malicious instructions. You need to prevent these instructions from being processed by the model. What should you use?",
+        "answers": [
+          {"text": "Protected material text", "isCorrect": false},
+          {"text": "Prompt shields for user prompts", "isCorrect": false},
+          {"text": "Image moderation", "isCorrect": false},
+          {"text": "Prompt shields for documents", "isCorrect": true}
+        ],
+        "reference": "The OCR text is extracted from uploaded images and appended as additional context — making it third-party content, not a direct user instruction. This is an indirect prompt injection (document attack) pattern. Prompt Shields for documents scans externally sourced context for malicious embedded instructions before generation. Protected material text detects known copyrighted content in outputs. Image moderation detects harmful visual content, not malicious instructions in extracted context."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that ingests scanned PDF invoices. Each invoice has a table-based layout. You need to create a single analyzer that extracts invoice number, invoice date, vendor name, and total amount across varying templates, and returns confidence scores so results below 0.80 can be routed for supervisor review. What should you use?",
+        "answers": [
+          {"text": "The Azure Content Understanding in Foundry Tools prebuilt-layout analyzer", "isCorrect": false},
+          {"text": "A Foundry agent with groundedness guardrails enabled to extract invoice fields and confidence scores", "isCorrect": false},
+          {"text": "A custom Azure Content Understanding in Foundry Tools analyzer that defines the required fields and returns confidence scores for routing", "isCorrect": true},
+          {"text": "The Azure Content Understanding in Foundry Tools prebuilt-documentSearch analyzer and search.score from Azure AI Search for routing", "isCorrect": false}
+        ],
+        "reference": "A custom Content Understanding analyzer defines fields such as invoice number, invoice date, vendor name, and total amount as structured JSON output. Every field can include a confidence score from 0 to 1, enabling routing rules such as sending below-0.80 confidence results for human review. The prebuilt-layout analyzer preserves layout but does not define invoice-specific business fields. Groundedness guardrails evaluate generated answers, not invoice field extraction. Azure AI Search search.score measures retrieval relevance, not extraction confidence."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing an agent that generates summaries from retrieved policy documents. Users report some responses omit required regulatory clauses. You need to improve response completeness. Solution: You add a reflection pass that regenerates the response if the required clauses are missing. Does this meet the goal?",
+        "answers": [
+          {"text": "Yes", "isCorrect": true},
+          {"text": "No", "isCorrect": false}
+        ],
+        "reference": "Yes. The problem is a generation failure: the agent produces a summary that omits required content even though the clauses are in retrieved documents. A reflection pass adds a verification step — comparing the draft answer against the retrieved clauses, detecting missing mandatory content, and triggering regeneration until all required clauses are included. This directly addresses response completeness and aligns with Microsoft Foundry's evaluation model where completeness means a response contains all necessary and relevant information with respect to ground truth."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that contains a document analyzer. You need to ensure the Content Understanding analyzer output includes a per-field confidence score and source grounding locations within the source PDF. Stakeholders must verify where each extracted field came from and route low-reliability extractions for manual review. What should you do?",
+        "answers": [
+          {"text": "Enable estimateFieldSourceAndConfidence.", "isCorrect": true},
+          {"text": "Configure the analyzer to use generative extraction for all fields.", "isCorrect": false},
+          {"text": "Set enableSegment to true.", "isCorrect": false},
+          {"text": "Provide labeled samples.", "isCorrect": false}
+        ],
+        "reference": "Setting estimateFieldSourceAndConfidence=true in the analyzer configuration enables each extracted field to include a confidence score (0 to 1) and references back to the original document source location. This satisfies both requirements: source grounding for verifying where values came from, and confidence scores for routing low-reliability extractions to manual review. Generative extraction does not guarantee per-field confidence and grounding. enableSegment is for document segmentation. Labeled samples can improve quality but do not by themselves enable confidence and grounding output."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that contains an agent and an image generation model deployment. The agent generates original images from user-supplied product photos. You need to ensure that the generated images maintain the product identity and visual characteristics of the provided photo. What should you do?",
+        "answers": [
+          {"text": "Set the input_fidelity parameter to high.", "isCorrect": true},
+          {"text": "Apply a groundedness detection filter.", "isCorrect": false},
+          {"text": "Include a prompt and input image in the request.", "isCorrect": false},
+          {"text": "Decrease the value of the temperature parameter.", "isCorrect": false}
+        ],
+        "reference": "input_fidelity controls how strongly the model attempts to match the style and features of the input image. High input fidelity preserves input-image features more accurately than standard mode, making it the correct parameter for maintaining product identity and visual characteristics. A groundedness detection filter validates text against source data, not visual features. Including a prompt and image is necessary but does not by itself maximize preservation. Temperature is a text generation control, not an image-control parameter."
+      },
+      {
+        "question": "You have a Microsoft Foundry project using Azure AI Search to ground an agent in internal documentation. After a recent content update, users report the agent's answers have become less accurate. You need to identify whether retrieved content is negatively influencing the model's generated responses. Which observability signal should you review?",
+        "answers": [
+          {"text": "Prediction drift metrics", "isCorrect": false},
+          {"text": "Groundedness evaluation metrics", "isCorrect": true},
+          {"text": "Latency breakdown traces", "isCorrect": false},
+          {"text": "Indexer status and failure history", "isCorrect": false}
+        ],
+        "reference": "Groundedness evaluation metrics measure how grounded the response is in retrieved context, with scoring indicating whether the model's claims are supported by the provided source material. After a content update, if retrieved chunks are stale or misleading, groundedness results show that responses are not supported by the documentation. Latency traces are for performance troubleshooting. Indexer status shows ingestion failures but not whether retrieved content negatively influences responses. Prediction drift is a model monitoring concept, not a primary RAG grounding signal."
+      },
+      {
+        "question": "You have a Microsoft Foundry project (Project1) with an agent that has a Model Context Protocol (MCP) tool querying an Azure AI Search knowledge base. Some agent runs return answers from the base model without invoking the knowledge base, resulting in responses without grounded citations. You need to add a tool_choice parameter to deterministically force the agent to invoke the MCP tool on each run. What should you add?",
+        "answers": [
+          {"text": "tool_choice = { \"type\": \"mcp\" }", "isCorrect": false},
+          {"text": "tool_choice = { \"auto\" }", "isCorrect": false},
+          {"text": "tool_choice = { \"type\": \"knowledge_base\" }", "isCorrect": false},
+          {"text": "tool_choice = { \"required\" }", "isCorrect": true}
+        ],
+        "reference": "In Microsoft Foundry Agent Service, tool_choice controls whether the model may answer directly or must invoke a tool. \"required\" means the model MUST call one or more tools, ensuring every run invokes the knowledge base tool before responding. \"auto\" preserves the nondeterministic behavior already causing missing citations. {\"type\": \"knowledge_base\"} is not a valid Foundry tool-choice type. {\"type\": \"mcp\"} describes a tool type but does not guarantee deterministic invocation in this scenario."
+      },
+      {
+        "question": "You have a Microsoft Foundry project with an internal Q&A agent. Users report: an increase in 'No relevant information found' responses, and periodic HTTP 429 rate limit exceeded errors during peak hours. Which metrics should you enable to identify whether issues are caused by model unavailability or resource limits?",
+        "answers": [
+          {"text": "Model Availability Rate and Provisioned Utilization", "isCorrect": true},
+          {"text": "Token Usage and Latency", "isCorrect": false},
+          {"text": "Run Success Rate and Evaluation Metrics", "isCorrect": false},
+          {"text": "Groundedness Metrics and Safety Metrics", "isCorrect": false}
+        ],
+        "reference": "Model Availability Rate identifies whether failures are caused by service-side model unavailability (calculated from total calls minus server errors). Provisioned Utilization identifies resource-limit conditions — when utilization reaches or exceeds 100%, calls are throttled and HTTP 429 errors are returned. This directly maps to the reported peak-hour rate-limit errors. Token usage and latency do not identify availability or throttling issues as precisely."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing a customer support agent grounded in internal documentation. After a recent update, users report: some answers are unsupported by retrieved documents, and some responses are flagged for policy violations. Which observability signal should you use to evaluate unsupported responses?",
+        "answers": [
+          {"text": "Groundedness evaluation metrics", "isCorrect": true},
+          {"text": "Risk and safety metrics", "isCorrect": false},
+          {"text": "Token usage analytics", "isCorrect": false},
+          {"text": "Latency breakdown traces", "isCorrect": false}
+        ],
+        "reference": "Groundedness evaluation metrics measure how grounded the response is in retrieved context — directly addressing answers that are unsupported by internal documentation. Risk and safety metrics evaluate responses for policy violations (hate, violence, etc.), not unsupported claims. Token usage analytics diagnose cost and prompt/response size. Latency traces diagnose performance. For policy violations, use Risk and safety metrics."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing a model deployment. Developers receive HTTP 403 errors when sending inference requests using DefaultAzureCredential (Azure OpenAI v1 API), even after running az login. You need to ensure developers can perform model inference. The solution must follow the principle of least privilege. Which RBAC role should you assign?",
+        "answers": [
+          {"text": "Cognitive Services OpenAI User", "isCorrect": true},
+          {"text": "Cognitive Services Data Reader", "isCorrect": false},
+          {"text": "Cognitive Services User", "isCorrect": false},
+          {"text": "Contributor", "isCorrect": false}
+        ],
+        "reference": "az login proves identity and enables token acquisition but does NOT grant authorization to the model deployment. For Azure OpenAI resources, Cognitive Services OpenAI User specifically allows inference API calls with Microsoft Entra ID against deployed models, while preventing higher-privilege actions like creating deployments or managing the resource. Contributor grants broad management-plane permissions. Cognitive Services User is broader and less specific. Cognitive Services Data Reader is read-oriented and does not provide the required model inference data action."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that contains a prompt agent invoked from a Python service that does NOT run in the Foundry portal. You need to implement end-to-end tracing to capture latency breakdowns and exceptions across agent runs. Which two components can you use? (Select two correct answers.)",
+        "answers": [
+          {"text": "A Log Analytics workspace", "isCorrect": false},
+          {"text": "OpenTelemetry", "isCorrect": true},
+          {"text": "Application Insights", "isCorrect": true},
+          {"text": "The Azure Monitor Agent", "isCorrect": false},
+          {"text": "Microsoft Sentinel", "isCorrect": false}
+        ],
+        "reference": "OpenTelemetry is the appropriate instrumentation mechanism for a Python service: the Foundry SDK tracing setup uses OpenTelemetry packages for client-side traces. Application Insights is the telemetry backend used by Foundry tracing — traces are stored and viewable in Azure Monitor Application Insights. A Log Analytics workspace may underlie Application Insights but is not the agent tracing component. Azure Monitor Agent collects machine/guest telemetry, not application-level agent traces. Microsoft Sentinel is a SIEM solution."
+      },
+      {
+        "question": "You have a Microsoft Foundry project (Project1) containing an OpenAPI tool that calls an external weather service. The weather service requires a key in an HTTP header. The key value is stored as a connection in Project1. You need to ensure that the key from the connection is included automatically whenever the OpenAPI tool is invoked. What should you configure in the OpenAPI specification?",
+        "answers": [
+          {"text": "An Azure Key Vault connection", "isCorrect": false},
+          {"text": "A header parameter defined for each operation", "isCorrect": false},
+          {"text": "An API key security scheme", "isCorrect": true},
+          {"text": "A Bearer token security scheme", "isCorrect": false}
+        ],
+        "reference": "For Foundry Agent Service OpenAPI tools, an API key security scheme in the components.securitySchemes section (type: apiKey) allows the key stored in Project1's connection to be injected automatically at runtime. The Foundry guidance explicitly states parameters requiring the API key should be removed from the OpenAPI spec because the API key is stored and passed through a connection. A Bearer token scheme is for bearer-token authorization, not a generic weather API key. Using header parameters per operation is not the correct approach for credentials."
+      },
+      {
+        "question": "You have a Microsoft Foundry workflow with an Ask a question node that stores user responses in a local variable named Var01. You need to create an if/else condition that ensures Var01 contains a value. Which Power Fx expression should you use?",
+        "answers": [
+          {"text": "IsBlank(Local.Var01)", "isCorrect": false},
+          {"text": "Not(IsBlank(Local.Var01))", "isCorrect": true},
+          {"text": "IsEmpty(Local.Var01)", "isCorrect": false},
+          {"text": "Local.Var01 != null", "isCorrect": false}
+        ],
+        "reference": "Not(IsBlank(Local.Var01)) evaluates to true only when Var01 contains user input, because IsBlank checks whether a value is blank and Not reverses that Boolean result. IsEmpty(Local.Var01) is incorrect because IsEmpty checks whether a table contains records, not whether a text variable has a value. The Local. prefix is required because the response is stored in a local workflow variable."
+      },
+      {
+        "question": "You are building a speech processing solution in Microsoft Foundry for a customer support platform. The platform will transcribe live phone calls continuously so supervisors can view transcripts while calls are in progress. You need to ensure call transcripts appear within only a few seconds of the audio stream. What should you do?",
+        "answers": [
+          {"text": "Run a batch transcription job on recorded audio files.", "isCorrect": false},
+          {"text": "Use real-time speech to text to process streaming audio input.", "isCorrect": true},
+          {"text": "Use speech translation to generate transcripts in multiple languages.", "isCorrect": false},
+          {"text": "Use text to speech by using a custom neural voice.", "isCorrect": false}
+        ],
+        "reference": "Azure Speech in Foundry Tools real-time speech recognition is specifically intended for immediate transcription scenarios such as call center assistance and live meeting captioning. It processes audio input and returns transcriptions in real time. Batch transcription processes stored audio files after recording — not a live stream. Speech translation is for translating to another language, not live same-language transcription. Text to speech performs the reverse operation (text → audio)."
+      }
+    ],
+    "3": [
+      {
+        "question": "You have a Python service that sends API requests to a deployed chat model. An automated validation system compares generated outputs against approved response patterns. Stakeholders report that small wording differences are causing validation mismatches. You need to update request parameters to improve output stability while maximizing reasoning quality. What temperature value should you set?",
+        "answers": [
+          {"text": "temperature = 2 (maximum creativity)", "isCorrect": false},
+          {"text": "temperature = 1 (default)", "isCorrect": false},
+          {"text": "temperature = 0 (most deterministic)", "isCorrect": true},
+          {"text": "temperature = 0.5 (balanced)", "isCorrect": false}
+        ],
+        "reference": "Temperature controls sampling randomness. Microsoft's Azure OpenAI reference states higher values make output more random while lower values make output more focused and deterministic. Setting temperature=0 minimizes randomness and improves repeatability for validation-sensitive response patterns. For maximizing reasoning quality alongside temperature=0, the effort parameter should be set to 'high' (the output_config={\"effort\":\"high\"} setting)."
+      },
+      {
+        "question": "You are creating an image-editing workflow in a Microsoft Foundry project. The workflow must remove background objects by applying a mask-based inpainting edit while preserving original lighting and style. The solution must use built-in image editing controls, NOT a custom model. You need to ensure that image edits apply exclusively inside the masked area. How should you configure the workflow?",
+        "answers": [
+          {"text": "Enable text_to_image mode and a prompt describing the desired background removal.", "isCorrect": false},
+          {"text": "Set generation mode to image_variation and provide the original image as a reference.", "isCorrect": false},
+          {"text": "Enable image_to_image mode and a high-strength value to regenerate the full image.", "isCorrect": false},
+          {"text": "Enable mask_inpainting and supply both the input image and a mask indicating which part to modify.", "isCorrect": true}
+        ],
+        "reference": "The requirement is to edit a specific region of an existing image while preserving surrounding lighting, composition, and style. For masked edits, the mask explicitly defines the part of the image the model is allowed to change. Microsoft states the mask parameter defines the area to edit and must match the input image dimensions. text_to_image creates a new image. image_variation generates related variants rather than targeted removals. image_to_image with high strength can regenerate broader areas and may alter unrelated visual details."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that contains an agent accepting user-uploaded screenshots. The agent uses a multimodal chat model. Some screenshots contain potentially malicious embedded text. You need to prevent a prompt injection attack and ensure that third-party content is treated as lower trust. What additional mitigation should you enable alongside Prompt Shields (document attacks set to block)?",
+        "answers": [
+          {"text": "Custom blocklist filtering", "isCorrect": false},
+          {"text": "Spotlighting", "isCorrect": true},
+          {"text": "OCR-only extraction", "isCorrect": false},
+          {"text": "PII Detection", "isCorrect": false}
+        ],
+        "reference": "Spotlighting marks or transforms document content so the model treats it as lower trust than system and user instructions. Microsoft's Foundry guidance describes Spotlighting as a Prompt Shields subfeature that protects against indirect or embedded document attacks by tagging input documents with special formatting to indicate lower trust. A custom blocklist is insufficient for unknown attacks. OCR only extracts the malicious text; it does not mitigate prompt injection. PII Detection handles privacy, not prompt injection."
+      },
+      {
+        "question": "You have an application that uses Azure Speech in Foundry Tools to transcribe live calls. Transcript segments often contain both English and Spanish. App1 sends each segment to Azure Translator to translate to another language. Mixed-language segments result in incomplete or incorrect translations. You need to reduce translation errors and ensure the entire transcript is translated successfully. What should you do before sending segments to Translator?",
+        "answers": [
+          {"text": "Specify English as the source language for all the segments.", "isCorrect": false},
+          {"text": "Enable automatic language detection for the translation request.", "isCorrect": false},
+          {"text": "Split the mixed-language segments into single-language segments and translate each segment separately.", "isCorrect": true},
+          {"text": "Use document translation to translate the entire transcript as a single document.", "isCorrect": false}
+        ],
+        "reference": "Azure Translator does not support translating sentences that contain mixed-language text. Microsoft's Translator known-issues guidance states translations can be incorrect or incomplete when a single sentence includes multiple languages. The documented workaround is to specify the intended source language, remove mixed-language sentences, or split the text into single-language segments. Specifying English for all segments fails when Spanish content is present. Automatic language detection detects a dominant language but doesn't reliably solve mixed-language segments within the same sentence."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing an agent. You need to enable long-term memory so the agent can recall user preferences across separate conversations. Stored memories must be isolated per authenticated user without the client application manually generating user IDs. What scope value should you set?",
+        "answers": [
+          {"text": "\"session\"", "isCorrect": false},
+          {"text": "\"{{userId}}\"", "isCorrect": true},
+          {"text": "\"{{conversationId}}\"", "isCorrect": false},
+          {"text": "\"default\"", "isCorrect": false}
+        ],
+        "reference": "Setting scope to {{userId}} enables per-user memory isolation without the client manually generating user identifiers. The service resolves the end-user identity from the request header when provided, or falls back to the Microsoft Entra tenant ID and object ID of the caller. \"session\" and {{conversationId}} would limit continuity to a session or conversation instead of enabling long-term recall across separate conversations."
+      },
+      {
+        "question": "You have an application that processes scanned PDF invoices with varied layouts and multipage tables. A pipeline using OCR extracts totals and invoice numbers but results are often incorrect because document structure is ignored. You need a solution that provides OCR, layout analysis, and template-generalizing field extraction without requiring training a custom model and minimizing administrative effort. What should you include in the solution?",
+        "answers": [
+          {"text": "An Azure Machine Learning model", "isCorrect": false},
+          {"text": "Azure Content Understanding in Foundry Tools", "isCorrect": true},
+          {"text": "Azure Language in Foundry Tools", "isCorrect": false}
+        ],
+        "reference": "Azure Content Understanding provides OCR, layout detection, table extraction, field extraction, confidence scores, and grounding in a managed service. It includes prebuilt and domain-specific analyzers including invoice processing that generalizes across template variations using semantic document categories — no custom model training required. Azure Machine Learning requires model development, training, deployment, and monitoring. Azure Language is optimized for text analytics AFTER text is available but does not provide document layout analysis or multipage table structure extraction."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing a customer support agent grounded in internal documentation. After a recent update, users report: some answers are unsupported by retrieved documents, and some responses are flagged for policy violations. Which observability signal should you use to evaluate policy violations?",
+        "answers": [
+          {"text": "Groundedness evaluation metrics", "isCorrect": false},
+          {"text": "Risk and safety metrics", "isCorrect": true},
+          {"text": "Token usage analytics", "isCorrect": false},
+          {"text": "Latency breakdown traces", "isCorrect": false}
+        ],
+        "reference": "Risk and safety evaluators assess generated responses for safety risks such as hate and unfairness, sexual content, violence, self-harm, protected material, indirect attacks, code vulnerability, ungrounded attributes, prohibited actions, and sensitive data leakage. They assign risk and safety severity or pass/fail outcomes for AI responses and agent behavior. Groundedness metrics evaluate whether responses are supported by retrieved content, addressing unsupported answers — not policy violations."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing a customer support agent. The agent uploads user-provided screenshots to Azure Storage and receives a blob URL. Azure AI Content Safety must access the images using the blob URL. The solution must follow the principle of least privilege. What storage access should you configure for Content Safety?",
+        "answers": [
+          {"text": "A system-assigned managed identity assigned the Storage Blob Data Contributor role", "isCorrect": true},
+          {"text": "A user-assigned managed identity assigned the Storage Blob Data Owner role", "isCorrect": false},
+          {"text": "An API key stored as a connection in the Foundry project", "isCorrect": false},
+          {"text": "A system-assigned managed identity assigned the Contributor role", "isCorrect": false}
+        ],
+        "reference": "Configure the Azure AI Content Safety resource with a system-assigned managed identity and grant it Storage Blob Data Contributor on the storage account or container. The Content Safety image moderation quickstart states that images can be supplied by blob storage URL and the Content Safety resource must be given storage access by enabling its system-assigned managed identity and assigning Storage Blob Data Contributor (least-privileged valid option). Storage Blob Data Owner provides unnecessary permissions beyond least privilege."
+      },
+      {
+        "question": "You have a Microsoft Foundry project (Project1) with an OpenAPI tool connected to an external API. When the agent calls the OpenAPI tool, the API returns a 401 unauthorized error and traces show the API key header is NOT being sent. Project1 has a connection named Connection1 that stores the API key. You need to ensure the OpenAPI tool automatically includes the API key from Connection1 on all requests. What should you do?",
+        "answers": [
+          {"text": "Configure the tool to use the default connection of Project1.", "isCorrect": false},
+          {"text": "Connect the tool to Connection1.", "isCorrect": true},
+          {"text": "Enable identity passthrough so that the tool uses the Microsoft Entra token of the caller.", "isCorrect": false},
+          {"text": "Add the API key header manually to the OpenAPI specification.", "isCorrect": false}
+        ],
+        "reference": "An OpenAPI tool does NOT automatically use every project connection in the project. For API key authentication, the tool must be explicitly configured to use the project connection containing the required secret. Microsoft's OpenAPI tool guidance states that API key authentication requires a project connection configured with the API key, and the tool is then created/configured to use that connection. Identity passthrough only applies when the target API accepts Microsoft Entra ID tokens. Credential values should never be manually embedded in the OpenAPI specification."
+      },
+      {
+        "question": "You have a multimodal AI generative model that accepts image uploads and uses extracted image text to generate responses. Users can upload unsafe images and embed hidden instructions into images. You need to implement controls to mitigate the risk. Solution: You configure protected material detection. Does this meet the goal?",
+        "answers": [
+          {"text": "Yes", "isCorrect": false},
+          {"text": "No", "isCorrect": true}
+        ],
+        "reference": "Protected material detection identifies AI-generated output that matches known protected text or code (copyrighted text, song lyrics, articles). It is NOT a control for image safety or prompt injection. The scenario has two risks: unsafe images (requiring image moderation) and hidden instructions in images (requiring Prompt Shields for document attacks). Protected material detection alone does not mitigate either primary risk."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing a prompt agent invoked from an external Python service. You need to implement end-to-end tracing to capture latency breakdowns and exceptions across agent runs. True or False: Setting different OTEL_SERVICE_NAME values for each service separates them in the same Application Insights resource.",
+        "answers": [
+          {"text": "True", "isCorrect": true},
+          {"text": "False", "isCorrect": false}
+        ],
+        "reference": "In OpenTelemetry, OTEL_SERVICE_NAME maps to the service.name resource attribute. Azure Monitor Application Insights uses cloud role names to represent separate services. When multiple services emit to the same Application Insights resource, setting different OTEL_SERVICE_NAME values ensures the services are represented properly and their telemetry is distinguishable. Microsoft explicitly states this approach for separating multi-service telemetry."
+      },
+      {
+        "question": "You need to recommend a plan to create a customer support agent that retains user preferences across multiple conversations AND enables users to provide contextual grounding by directly uploading documents during a chat. Which Foundry capability should you recommend for enabling users to upload documents for contextual grounding?",
+        "answers": [
+          {"text": "Azure AI Search tool", "isCorrect": false},
+          {"text": "File search tool", "isCorrect": true},
+          {"text": "Agent memory with persistent storage", "isCorrect": false},
+          {"text": "Code interpreter", "isCorrect": false}
+        ],
+        "reference": "The file search tool enables Foundry agents to search through documents and retrieve relevant information from outside the base model, including proprietary product information and user-provided documents. The file search workflow supports uploading files, creating a vector store, enabling the tool on the agent, and querying those documents through the agent. Azure AI Search is better for preconfigured enterprise indexes, while file search is the direct document-upload grounding capability. Agent memory is for retaining user preferences across conversations (not file upload grounding)."
+      },
+      {
+        "question": "You are planning a Microsoft Foundry project (Project1) with multiple agents that all access the same Azure AI Search resource. You need to centrally manage the Azure AI Search credentials within Project1 for implementation across all agents. What should you recommend?",
+        "answers": [
+          {"text": "Enable role-based access control (RBAC) for the Azure AI Search resource.", "isCorrect": false},
+          {"text": "Add a connection to the Azure AI Search resource.", "isCorrect": true},
+          {"text": "Disable key-based access control on the Azure AI Search resource.", "isCorrect": false},
+          {"text": "Create a managed private endpoint that connects to the Azure AI Search resource.", "isCorrect": false}
+        ],
+        "reference": "Microsoft Foundry project connections centrally define access from a project to external resources including Azure AI Search. Adding a connection allows multiple agents to reference the same managed connection with the configured endpoint and authentication settings consistently. For Foundry agents using Azure AI Search, the Azure AI Search tool requires a project_connection_id. RBAC may be part of keyless auth design but doesn't create a centrally managed Foundry credential configuration. A managed private endpoint addresses network isolation, not credential centralization."
+      },
+      {
+        "question": "You have a multimodal AI generative model that accepts image uploads and uses extracted image text to generate responses. Users can upload unsafe images and embed hidden instructions into images. You need to implement controls to mitigate the risk. Solution: You configure a prompt shield for user prompts. Does this meet the goal?",
+        "answers": [
+          {"text": "Yes", "isCorrect": false},
+          {"text": "No", "isCorrect": true}
+        ],
+        "reference": "Prompt Shields for user prompts detect direct attempts by users to manipulate the model through the prompt itself. In this scenario, malicious instructions are embedded inside uploaded images and introduced via extracted image text — this is an indirect prompt injection (document attack), not a direct user-prompt attack. Additionally, the solution is incomplete because it doesn't address unsafe images. A complete mitigation combines image moderation for unsafe visual content WITH Prompt Shields for document attacks."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that contains an agent. You need to process mixed-format documents containing scanned text, tables, and multicolumn layouts. The extracted content must preserve document structure and be converted into Markdown format for downstream reasoning. What should you configure first?",
+        "answers": [
+          {"text": "An Azure Content Understanding in Foundry Tools analyzer", "isCorrect": true},
+          {"text": "A generative chat completion request", "isCorrect": false},
+          {"text": "An Azure Language in Foundry Tools text analysis model deployment", "isCorrect": false},
+          {"text": "An Azure OpenAI Responses API call that uses a multimodal model", "isCorrect": false}
+        ],
+        "reference": "An analyzer is the reusable configuration that defines what content type is processed, which elements are extracted, and how the output is structured. Microsoft's analyzer guidance states that analyzers define extraction for text, layout, tables, fields, and output formats such as Markdown and JSON. This is the first required configuration step before downstream reasoning or agent orchestration can use extracted content. A generative chat completion or Azure OpenAI Responses API call could reason over extracted content but is not the correct first step for OCR, layout preservation, and Markdown conversion."
+      },
+      {
+        "question": "You have a chat app in a Microsoft Foundry project and an Azure AI Search vectorized index. You need to connect to the index where: complex questions must retrieve from multiple chunks; multi-turn conversations must influence retrieval planning; retrievals must run in parallel to reduce latency. Which retrieval approach should you use?",
+        "answers": [
+          {"text": "Classic Retrieval Augmented Generation (RAG)", "isCorrect": false},
+          {"text": "Chain of thought", "isCorrect": false},
+          {"text": "Agentic Retrieval Augmented Generation (RAG)", "isCorrect": true},
+          {"text": "Iterative retrieval", "isCorrect": false}
+        ],
+        "reference": "Agentic retrieval uses an LLM-assisted planning stage to break a complex request into focused subqueries, retrieving grounding information from multiple chunks rather than relying on a single query path. It runs generated subqueries in parallel and merges and reranks the best results. It also includes chat history for additional context. Classic RAG typically sends a single query, less suitable for multi-hop or conversational retrieval planning. Chain of thought is a reasoning technique, not a retrieval approach."
+      },
+      {
+        "question": "You have an Azure Speech in Foundry Tools resource hosting a custom speech-to-text model deployed to a custom endpoint. An agent uses the endpoint for real-time speech recognition. What is the expected behavior when the custom model expires?",
+        "answers": [
+          {"text": "Speech recognition requests will fall back to the most recent base model for the same locale.", "isCorrect": true},
+          {"text": "Speech recognition requests will continue to use the expired custom model until it is removed manually.", "isCorrect": false},
+          {"text": "Speech recognition requests will return a 4xx error until a new custom model is deployed.", "isCorrect": false},
+          {"text": "The custom model will be deleted automatically when the model expires.", "isCorrect": false}
+        ],
+        "reference": "For real-time recognition via a custom endpoint, when a model expires, speech recognition requests fall back to the most recent base model for the same locale. The documentation warns that recognition results might still be returned but may no longer reflect the custom model's domain-specific adaptation. Note: Batch transcription requests that specify an expired model FAIL with a 4xx error — but this question involves a real-time custom endpoint, so fallback applies."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing two content processing pipelines. Pipeline1 must support cost-effective, high-volume processing of standalone PDF invoices. Pipeline2 must support cross-document validation using multi-step reasoning and reference data. How should you configure Pipeline1?",
+        "answers": [
+          {"text": "Multi-file task in pro mode", "isCorrect": false},
+          {"text": "Single-file task in standard mode", "isCorrect": true},
+          {"text": "Single-file task in pro mode", "isCorrect": false},
+          {"text": "Multi-file task in standard mode", "isCorrect": false}
+        ],
+        "reference": "Pipeline1 should use single-file task in standard mode because the workload is high-volume processing of standalone PDF invoices. Standard mode is intended for individual files requiring straightforward structured extraction, minimizing cost and latency for broad data-centric processing scenarios. Pipeline2 should use multi-file task in pro mode because pro mode is designed for advanced scenarios requiring multi-step reasoning, cross-file analysis, and reference-data-based guidance."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that contains a model deployment. Developers receive HTTP 403 errors on inference requests. You assign the Cognitive Services OpenAI User role to resolve the issue. True or False: This is the correct least-privilege role for developers to perform model inference using Microsoft Entra ID authentication with the Azure OpenAI v1 API.",
+        "answers": [
+          {"text": "True", "isCorrect": true},
+          {"text": "False", "isCorrect": false}
+        ],
+        "reference": "Cognitive Services OpenAI User specifically allows inference API calls with Microsoft Entra ID against deployed models while preventing higher-privilege actions such as creating deployments, copying keys, fine-tuning, or managing the resource. Azure RBAC separates authentication from authorization — az login proves identity but does not grant data-plane authorization to the model deployment. This is therefore the correct least-privilege choice."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing an agent. You use a GitHub Actions workflow for CI/CD. You need to configure the workflow to automatically evaluate the agent when a PR is created and prevent branches from merging if evaluation results do NOT meet defined thresholds. What should the workflow do when evaluation thresholds are not met?",
+        "answers": [
+          {"text": "Send an email alert to the team.", "isCorrect": false},
+          {"text": "Lock the target branch.", "isCorrect": false},
+          {"text": "Fail the GitHub Actions check.", "isCorrect": true},
+          {"text": "Log a warning and continue the merge.", "isCorrect": false}
+        ],
+        "reference": "The workflow should be configured to FAIL when evaluation thresholds are not met. Foundry's evaluation GitHub Action automates pre-production assessment of agents in CI/CD pipelines and produces evaluation results for configured evaluators. A failed GitHub Actions check can be enforced through branch protection rules so the PR cannot merge until the quality gate passes. Alerts or warnings do not prevent merging. The authentication method should use Azure Login with OpenID Connect (OIDC) to avoid long-lived personal access tokens."
+      },
+      {
+        "question": "You have a Microsoft Foundry project with a document ingestion job for a RAG pipeline. The job extracts only plain text from scanned PDFs, causing loss of table structure, headings, and page-number metadata. Users frequently ask questions requiring retrieval of specific table rows across pages. You need to configure an ingestion job that performs OCR, preserves tables and headings as structure-aware chunks, and stores page-number metadata with each chunk. How should you configure the ingestion job?",
+        "answers": [
+          {"text": "Use basic parsing and fixed-size chunking.", "isCorrect": false},
+          {"text": "Use advanced data parsing to reingest the documents.", "isCorrect": true},
+          {"text": "Use OCR and page-level chunking.", "isCorrect": false},
+          {"text": "Use page-level OCR extraction and store each page as a single chunk.", "isCorrect": false}
+        ],
+        "reference": "Advanced data parsing automatically detects tables across all pages including scanned documents, merges tables spanning multiple pages, restores column headers, and creates table chunks with metadata (table index, shape, page numbers, section headings, table previews). Basic parsing with fixed-size chunking flattens the document into arbitrary text fragments. OCR with page-level chunking improves text extraction but does not provide structure-aware chunks preserving headings and table relationships. Storing each page as a single chunk is too coarse for row-level retrieval."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing three agents: TriageAgent (classifies requests), PolicyAgent (answers policy questions), and ActionAgent (creates/updates tickets). You need to orchestrate them to support a deterministic, step-based process with conditional branching and shared state, and optionally trigger ticket actions based on triage results. The solution must minimize development effort. What should you include in the solution?",
+        "answers": [
+          {"text": "Separate agent runs coordinated in the application code", "isCorrect": false},
+          {"text": "A multi-agent group chat session", "isCorrect": false},
+          {"text": "A workflow", "isCorrect": true},
+          {"text": "Threads and runs without a workflow", "isCorrect": false}
+        ],
+        "reference": "Microsoft Foundry workflows orchestrate agents and business logic as declarative, predefined sequences of actions. They are ideal when you need to orchestrate multiple agents in a repeatable process with branching logic (if/else) and variable handling without writing custom orchestration code. This minimizes development effort. A group chat session is better for dynamic agent handoff, not strict deterministic processes. Threads/runs or separate app-coordinated calls require more custom orchestration."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that serves a high-volume chat app. Most requests are simple FAQs but some require advanced reasoning. You need to reduce costs and latency for common queries without degrading quality of responses to complex questions. What should you do?",
+        "answers": [
+          {"text": "Increase the value of the max_tokens parameter for all the requests.", "isCorrect": false},
+          {"text": "Route all the requests to a smaller model.", "isCorrect": false},
+          {"text": "Route all the requests to the most capable model.", "isCorrect": false},
+          {"text": "Use a model cascade that routes the requests to different models.", "isCorrect": true}
+        ],
+        "reference": "A model cascade (model routing) uses smaller, faster, lower-cost models for simple FAQ requests and escalates complex prompts to more capable reasoning models. Microsoft Foundry's model router optimizes cost and latency while maintaining comparable quality by routing based on prompt difficulty, cost, quality, latency, and context. Routing all to a smaller model risks poor quality for complex questions. Routing all to the most capable model wastes cost/latency on simple FAQs. Increasing max_tokens for all requests increases cost and latency."
+      },
+      {
+        "question": "You have a Microsoft Foundry project with an Azure Speech resource hosting a custom speech-to-text model. You need to set the project property in the Speech to text REST API call for custom speech. The agent returns an error: 'project ID is invalid.' To what should you set the project property?",
+        "answers": [
+          {"text": "The custom speech endpoint URL", "isCorrect": false},
+          {"text": "The project URL", "isCorrect": false},
+          {"text": "The project ID (Microsoft Foundry project ID)", "isCorrect": false},
+          {"text": "The custom speech project ID", "isCorrect": true}
+        ],
+        "reference": "For custom speech fine-tuning, the Speech to text REST API uses a project property that must refer to the Custom Speech project, not the general Microsoft Foundry project. Microsoft's Custom Speech guidance explicitly notes that the custom speech project ID is NOT the same as the Microsoft Foundry project ID. Supplying the Foundry project ID, project URL, or endpoint URL does not identify the Custom Speech project that owns the fine-tuned speech model."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing an agent. The agent uses tools to retrieve internal content and call external APIs. You need to publish the agent for a compliance workflow where: each workflow run must include a retrieval step before generating a response; tool calls must authenticate using the published agent's own identity; tool access must use an identity isolated from other project resources; tool access must support audit tracing. What should you set tool_choice to?",
+        "answers": [
+          {"text": "auto", "isCorrect": false},
+          {"text": "none", "isCorrect": false},
+          {"text": "required", "isCorrect": true},
+          {"text": "tool_specific", "isCorrect": false}
+        ],
+        "reference": "Setting tool_choice to 'required' forces the model to call one or more tools, deterministically including a retrieval step before generating a response. This corrects the current nondeterministic behavior where the model decides whether to call tools. 'auto' lets the model decide (preserving nondeterminism). 'none' prevents tool calls. For authentication, publishing an agent automatically creates a dedicated agent identity (a distinct agent identity bound to the client application), providing isolation from the broader shared project identity and supporting independent audit trails."
+      },
+      {
+        "question": "You are building a web app (App1) that generates responses using a model in Microsoft Foundry project (Project1). Before sending prompts, App1 retrieves documents using Azure AI Search. The solution must: allow multiple client applications to use the same search configuration; prevent key-based authentication; minimize administrative effort. What should you do?",
+        "answers": [
+          {"text": "Enable a managed identity for each application and call Azure AI Search directly.", "isCorrect": false},
+          {"text": "Create a custom HTTP connection in Foundry and manually configure Azure AI Search endpoints per application.", "isCorrect": false},
+          {"text": "Call Azure AI Search directly from each application by using Microsoft Entra authentication.", "isCorrect": false},
+          {"text": "Configure an Azure AI Search connection in Project1 and reference the connection in each application.", "isCorrect": true}
+        ],
+        "reference": "Foundry project connections centralize external resource configuration. Adding an Azure AI Search connection to Project1 allows multiple client applications to use the same search configuration without duplicating endpoints, indexes, and credentials in each app. The security requirement is met by configuring the connection with keyless authentication (Microsoft Entra ID). Options A and C use secure identity-based access but force every app to maintain its own Azure AI Search configuration. Option B also increases administrative work and doesn't use the native Azure AI Search connection type."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing a deployed ticket-triage agent. You discover that sometimes the agent responds without calling any tools, even when a tool is required. You need to ensure the agent always calls a tool during execution. What tool_choice value should you use in the run payload?",
+        "answers": [
+          {"text": "\"auto\"", "isCorrect": false},
+          {"text": "\"none\"", "isCorrect": false},
+          {"text": "\"required\"", "isCorrect": true},
+          {"text": "\"tools\"", "isCorrect": false}
+        ],
+        "reference": "In Microsoft Foundry Agent Service, \"required\" forces the model to call one or more tools, directly addressing the issue where the triage agent sometimes responds without invoking a required tool. \"auto\" allows the model to decide whether to call tools (preserving the current nondeterministic behavior). \"none\" prevents tool calls entirely. \"tools\" is not a valid tool_choice value for forcing execution-time tool invocation."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing an agent using an Azure AI Search retriever. You plan to ingest PDFs into an Azure AI Search index. Users require citations linking to source files. You need to ensure that during indexing, images are extracted into a structure that can be used as input for the built-in OCR skill. Which indexing approach should you use?",
+        "answers": [
+          {"text": "A skillset to run the OCR skill directly against the content field of the index", "isCorrect": false},
+          {"text": "The outputFieldMappings parameter to write image data to a searchable field", "isCorrect": false},
+          {"text": "An indexer to extract image data into a normalized_images collection", "isCorrect": true},
+          {"text": "A Shaper skill to restructure the OCR input", "isCorrect": false}
+        ],
+        "reference": "Embedded images in PDFs are not passed directly from the text content field into OCR. The indexer must perform document cracking and image extraction by enabling the indexer image action. Microsoft's Azure AI Search documentation states that enabling imageAction causes embedded images to be extracted and normalized for downstream skills. The OCR skill expects input from /document/normalized_images/* — generated by setting indexer imageAction configuration to generateNormalizedImages. OCR cannot run directly against the index content field. outputFieldMappings maps outputs after enrichment; it doesn't extract images."
+      },
+      {
+        "question": "You have a Microsoft Foundry project that contains an agent. The agent processes scanned PDF troubleshooting guides in Azure Blob Storage with two-column layouts and tables. You use Azure Content Understanding to process the PDFs. Stakeholders must be able to verify where each extracted field value came from and route low-reliability extractions for manual review. You need the analyzer output to include per-field confidence scores and source grounding locations. What should you do?",
+        "answers": [
+          {"text": "Enable estimateFieldSourceAndConfidence.", "isCorrect": true},
+          {"text": "Configure the analyzer to use generative extraction for all fields.", "isCorrect": false},
+          {"text": "Set enableSegment to true.", "isCorrect": false},
+          {"text": "Provide labeled samples.", "isCorrect": false}
+        ],
+        "reference": "Setting estimateFieldSourceAndConfidence=true enables each extracted field to include a confidence score and references back to the original document source location. Confidence scores support routing automation (e.g., sending low-confidence extractions to manual review) and source grounding allows users to verify where the extracted value came from. This is the opt-in configuration for confidence and grounding in Content Understanding analyzers."
+      },
+      {
+        "question": "You are creating an agent workflow in a Microsoft Foundry project to support natural voice interactions. The agent must receive continuous audio input, convert it to text for reasoning, and return spoken responses. The workflow must support turn-taking dynamics and operate with low latency. You need to enable both speech to text and text to speech in a real-time agent interaction. What should you do?",
+        "answers": [
+          {"text": "Use an embeddings model to encode the audio and then decode it into text and speech.", "isCorrect": false},
+          {"text": "Use batch transcription to convert audio input and return text responses.", "isCorrect": false},
+          {"text": "Use speech translation to convert the audio into another language and return the translated text.", "isCorrect": false},
+          {"text": "Use real-time speech to text for incoming audio and text to speech for agent responses.", "isCorrect": true}
+        ],
+        "reference": "Azure Speech in Foundry Tools real-time speech to text enables immediate transcription from streaming audio, satisfying the incoming-audio side. Text to speech provides the outbound spoken response path after the agent generates its answer. The Voice Live API supports low-latency speech-to-speech systems integrating speech recognition, generative reasoning, and TTS for natural voice experiences. Embeddings don't decode audio into conversational speech. Batch transcription introduces file-oriented delay unsuitable for turn-taking. Speech translation is only appropriate when translating between languages."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing a deployed customer support agent that sometimes fails to call tools. You need to ensure the agent calls a tool on execution. True or False: Setting tool_choice to 'required' in Microsoft Foundry Agent Service forces the model to call one or more tools.",
+        "answers": [
+          {"text": "True", "isCorrect": true},
+          {"text": "False", "isCorrect": false}
+        ],
+        "reference": "True. Microsoft Foundry Agent Service tool_choice provides deterministic control over tool calling: 'auto' allows the model to decide, 'none' prevents tool use, and 'required' forces the model to call one or more tools. This directly addresses the issue where an agent sometimes responds without invoking a required tool."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing an agent used by financial analysts. You need to ensure the agent can: perform calculations during conversations; access up-to-date information from public websites; and retrieve information from documents uploaded directly to the agent. Which built-in tool enables the agent to perform calculations during conversations?",
+        "answers": [
+          {"text": "File search", "isCorrect": false},
+          {"text": "Grounding with Bing Search", "isCorrect": false},
+          {"text": "Code interpreter", "isCorrect": true},
+          {"text": "Azure AI Search tool", "isCorrect": false}
+        ],
+        "reference": "Code Interpreter enables an agent to run Python code in a sandboxed execution environment and solve data analysis and math tasks iteratively. This is the correct fit for financial analysts who need calculations and potentially chart generation. Grounding with Bing Search is for accessing up-to-date public web information. File search is for retrieving information from documents uploaded directly to the agent. Azure AI Search is for preconfigured enterprise indexes."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing a customer support agent. You need to inspect individual agent runs to view the ordered sequence of LLM calls, tool invocations, and timing information to debug slow requests (>15 seconds) and incorrect responses. Which observability capability should you use?",
+        "answers": [
+          {"text": "Token usage", "isCorrect": false},
+          {"text": "Safety metrics", "isCorrect": false},
+          {"text": "Tracing", "isCorrect": true},
+          {"text": "Monitoring dashboards", "isCorrect": false}
+        ],
+        "reference": "Microsoft Foundry tracing captures detailed telemetry for agent behavior including LLM calls, tool invocations, agent decision flows, inputs, outputs, tool results, token consumption, duration, and latency. This is the appropriate observability mechanism when you need to determine which step introduced a delay, whether the agent called the knowledge API, what data the tool returned, and how the model used that data. Token usage is for cost analysis. Safety metrics evaluate risk-related output. General monitoring provides aggregate health views, not per-run sequence inspection."
+      },
+      {
+        "question": "You have a Microsoft Foundry project containing an agent with a knowledge source from scanned PDF troubleshooting guides stored in Azure Blob Storage. An ingestion job extracts only plain text, causing loss of table structure. You need to configure an ingestion job that performs OCR, preserves tables and headings as structure-aware chunks, and stores page-number metadata. True or False: Advanced data parsing automatically detects tables across all pages and creates table chunks with page-number metadata.",
+        "answers": [
+          {"text": "True", "isCorrect": true},
+          {"text": "False", "isCorrect": false}
+        ],
+        "reference": "True. Microsoft's advanced parsing guidance states that it automatically detects tables across all pages including tables in scanned documents, merges tables spanning multiple pages, restores column headers, and creates table chunks with metadata such as table index, shape, page numbers, section headings, and table previews."
+      },
+      {
+        "question": "You have a Microsoft Foundry project with a workflow for a customer support triage process. An Ask a question node stores user responses in a local variable named Var01. You need a Send message expression that returns the stored user response in uppercase. Which Power Fx expression should you use?",
+        "answers": [
+          {"text": "{Upper(Var01)}", "isCorrect": false},
+          {"text": "{Upper(Local.Var01)}", "isCorrect": true},
+          {"text": "Upper(Local.Var01)", "isCorrect": false},
+          {"text": "Local.Var01.ToUpper()", "isCorrect": false}
+        ],
+        "reference": "{Upper(Local.Var01)} is the correct Send message expression. The Local. prefix is required because the response is stored in a local workflow variable. Upper() converts the stored text response to uppercase. Without the Local. prefix, the variable reference is incorrect. Without curly braces, the expression won't be interpolated correctly in the send message context."
+      }
+    ]
+  }
+}
